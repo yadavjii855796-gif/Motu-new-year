@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Surprise For Motu ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(ellipse at top,#51216e,#130923 55%,#05030b);
+ color:white;font-family:Georgia,serif;
+ text-align:center;overflow-x:hidden;
+}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;padding:55px 18px 70px;max-width:650px;margin:auto}
+.tag{letter-spacing:5px;color:#f5ce78;font:12px Arial}
+h1{font-size:clamp(48px,13vw,82px);margin:20px 0;color:#ffe7a3;text-shadow:0 0 15px #ffad36,0 0 40px #c66bff}
+h2{color:#f6c9ff;font-size:27px}
+p{line-height:1.8;font:16px/1.8 Arial}
+button{
+ border:1px solid #ffe7a3;border-radius:35px;
+ background:linear-gradient(120deg,#9e4fbd,#e49a36);
+ padding:16px 28px;color:white;font-weight:bold;font-size:16px;
+ box-shadow:0 0 25px #b56bd7;cursor:pointer;margin:22px 0
+}
+#surprise{display:none}
+.gift{font-size:85px;animation:bounce 1.5s infinite}
+@keyframes bounce{50%{transform:translateY(-14px)}}
+.card{
+ background:linear-gradient(135deg,#ffffff17,#ffffff08);
+ border:1px solid #e9c47777;border-radius:18px;
+ padding:18px;margin:13px 0;box-shadow:0 8px 25px #0005;
+ font:15px/1.7 Arial;
+ animation:up .7s both
+}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.gold{color:#ffe1a0}
+#final{font-size:25px;color:#ffda83;text-shadow:0 0 18px gold}
+.heart{font-size:35px;animation:beat .8s infinite alternate}
+@keyframes beat{to{transform:scale(1.3)}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+ <div class="tag">✨ A LITTLE SURPRISE FOR SOMEONE SPECIAL ✨</div>
+ <div style="margin-top:65px" class="gift">🎁</div>
+ <p class="gold">A special gift is waiting for you...</p>
+ <h1>MOTU ❤️</h1>
+ <h2>Happy New Year 2027</h2>
+ <p>One click can open a world full of wishes!</p>
+ <button id="open" onclick="openGift()">OPEN YOUR SURPRISE ✨</button>
+
+ <section id="surprise">
+  <h2 class="gold">Dear Motu ❤️</h2>
+  <p>Here are 17 little wishes for your 2027...</p>
+
+  <div id="cards"></div>
+
+  <div style="margin-top:35px">
+   <div class="heart">💖</div>
+   <h2 id="final">HAPPY NEW YEAR MOTU!</h2>
+   <p>
+    New year, new hopes,<br>
+    new dreams and endless happiness.<br>
+    May your smile shine all year long! ✨
+   </p>
+   <p class="gold">Made with lots of good wishes ❤️</p>
+   <div style="font-size:35px">🎆 🥳 🎇</div>
+  </div>
+ </section>
+</main>
+
+<script>
+const wishes=[
+"May every dream of yours come true. 🌟",
+"May happiness always find you. 😊",
+"May success follow every step. 🏆",
+"May your smile never fade. ❤️",
+"May your days sparkle like stars. ✨",
+"May you discover new opportunities. 🚀",
+"May every challenge make you stronger. 💪",
+"May peace and joy stay with you. 🕊️",
+"May your hard work bring amazing results. 🎯",
+"May you make beautiful memories. 📸",
+"May your life be full of laughter. 😂",
+"May your goals become achievements. 🥇",
+"May good luck always be on your side. 🍀",
+"May every sunrise bring new hope. 🌅",
+"May your future be brighter than ever. 💫",
+"May your coding never have bugs! 💻",
+"May 2027 be your most wonderful year! 🎉"
+];
+
+function openGift(){
+ document.getElementById("open").style.display="none";
+ document.getElementById("surprise").style.display="block";
+ const area=document.getElementById("cards");
+ wishes.forEach((w,i)=>{
+  const d=document.createElement("div");
+  d.className="card";
+  d.style.animationDelay=(i*.13)+"s";
+  d.textContent=(i+1)+". "+w;
+  area.appendChild(d);
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+ burst();
+}
+
+const c=document.getElementById("fx"),x=c.getContext("2d");
+function size(){c.width=innerWidth;c.height=innerHeight}
+size();addEventListener("resize",size);
+let dots=[];
+function burst(){
+ for(let j=0;j<5;j++){
+  let px=Math.random()*c.width,py=Math.random()*c.height*.65;
+  for(let i=0;i<45;i++){
+   let a=Math.random()*Math.PI*2,s=1+Math.random()*4;
+   dots.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65,
+   color:["#ffdf8a","#ff70ca","#b58cff","#ffffff"][i%4]});
+  }
+ }
+}
+function draw(){
+ x.clearRect(0,0,c.width,c.height);
+ if(Math.random()<.035)burst();
+ dots.forEach((p,i)=>{
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;
+  x.globalAlpha=Math.max(0,p.life/65);
+  x.fillStyle=p.color;x.beginPath();
+  x.arc(p.x,p.y,2,0,Math.PI*2);x.fill();
+  if(p.life<=0)dots.splice(i,1);
+ });
+ x.globalAlpha=1;requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
